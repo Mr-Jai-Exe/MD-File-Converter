@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD File Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>MD File Converter</h1>
+    <p>Convert Markdown (.md) files to HTML, PDF, or DOCX</p>
+  </header>
+
+  <form id="convertForm" enctype="multipart/form-data">
+    <div class="field">
+      <label for="file">Markdown file (or paste below)</label>
+      <input type="file" id="file" name="file" accept=".md">
+      <p class="hint">Upload a .md file, or paste Markdown into the box below.</p>
+    </div>
+
+    <div class="field">
+      <label for="text">Or paste Markdown</label>
+      <textarea id="text" name="text" rows="6" placeholder="# Hello
+
+Paste your Markdown here..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="format">Output format</label>
+      <select id="format" name="format">
+        <option value="html">HTML (.html)</option>
+        <option value="pdf">PDF (.pdf)</option>
+        <option value="docx">DOCX (.docx)</option>
+      </select>
+    </div>
+
+    <button type="submit" id="submitBtn">Convert</button>
+  </form>
+
+  <div id="result" class="result hidden">
+    <p id="resultMsg"></p>
+    <a id="downloadLink" class="btn">Download converted file</a>
+  </div>
+
+  <div id="error" class="error hidden"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

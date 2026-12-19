@@ -1,0 +1,28 @@
+{
+  "name": "md-file-converter",
+  "version": "1.0.0",
+  "description": "A simple tool for converting Markdown (`.md`) files into **DOCX**, **HTML**, **PDF**, and other document formats.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mr-Jai-Exe/MD-File-Converter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mr-Jai-Exe/MD-File-Converter/issues"
+  },
+  "homepage": "https://github.com/Mr-Jai-Exe/MD-File-Converter#readme",
+  "dependencies": {
+    "docx": "^9.18.0",
+    "express": "^5.3.0",
+    "marked": "^18.4.2",
+    "multer": "^2.5.0",
+    "puppeteer": "^26.3.0"
+  }
+}

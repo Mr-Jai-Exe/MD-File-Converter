@@ -1,20 +1,38 @@
 # MD-File-Converter
 
-A simple tool for converting Markdown (`.md`) files into **DOCX**, **HTML**, **PDF**, and other document formats.
+A webpage for converting Markdown (`.md`) files into **HTML**, **PDF**, and **DOCX**.
 
 ## Features
-- Convert `.md` files to **DOCX**, **HTML**, **PDF**, and more
-- Clean, straightforward workflow
-- Preserves Markdown formatting, headings, lists, and code blocks
 
-## Supported Formats
-- **Input:** Markdown (`.md`)
-- **Output:** `.docx`, `.html`, `.pdf` *(add any other formats here)*
+- Upload a `.md` file **or paste Markdown text** directly into the page
+- Convert to **HTML** (full Markdown rendering via [marked](https://marked.js.org))
+- Convert to **PDF** (rich rendering via [Puppeteer](https://pptr.dev/) → Chromium, preserves headings, lists, code blocks, bold/italic)
+- Convert to **DOCX** (via [docx](https://docx.js.org/))
+- Download the converted file immediately
+
+## Supported formats
+
+- **Input:** Markdown (`.md`) or pasted text
+- **Output:** `.html`, `.pdf`, `.docx`
 
 ## Usage
-1. *(Add your installation or run command here)*
-2. Select or pass your `.md` file
-3. Choose the output format and export
+
+```sh
+cd E:\opencode\projects\MD-File-Converter
+npm install   # install dependencies (express, multer, marked, puppeteer, docx)
+node server.js
+```
+
+Then open `http://localhost:3000`, upload a `.md` file or paste Markdown, pick a format, and click **Convert** to download.
+
+## Project structure
+
+- `server.js` — Express server (`GET /` serves the page, `POST /convert` converts and returns the file)
+- `public/index.html` — upload/paste form
+- `public/style.css` — styling
+- `public/app.js` — submits the form and triggers the browser download
+- `uploads/`, `output/` — temp dirs (created at runtime, gitignored)
 
 ## Status
-Currently in early development.
+
+Complete — HTML, PDF, and DOCX conversion verified end to end.
