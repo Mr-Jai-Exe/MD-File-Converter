@@ -75,16 +75,22 @@ form.addEventListener('submit', async (e) => {
     downloadLink.href = url;
     downloadLink.download = filename;
 
-    // Preview
+    // Preview per format
     previewLabel.textContent = `Preview — ${format.toUpperCase()}`;
     if (format === 'pdf') {
       pdfEmbed.classList.remove('hidden');
       pdfEmbed.src = url;
-      previewContent.innerHTML = '<p><em>PDF preview above. Download to save the file.</em></p>';
-    } else {
+      previewContent.innerHTML = '<p><em>PDF preview above. Use Download to save the file.</em></p>';
+    } else if (format === 'html') {
       pdfEmbed.classList.add('hidden');
       const text = await blob.text();
-      previewContent.innerHTML = marked.parse(text);
+      const bodyMatch = text.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+      previewContent.innerHTML = bodyMatch ? bodyMatch[1] : text;
+    } else {
+      // docx is binary; no client-side preview without an extra library
+      pdfEmbed.classList.add('hidden');
+      previewContent.innerHTML =
+        '<p><em>DOCX preview is not available in the browser. Download the file to open it.</em></p>';
     }
 
     resultMsg.textContent = `Ready: ${filename}`;
