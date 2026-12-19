@@ -5,6 +5,8 @@ A webpage for converting Markdown (`.md`) files into **HTML**, **PDF**, and **DO
 ## Features
 
 - Upload a `.md` file **or paste Markdown text** directly into the page
+- **Live preview** of the converted output before downloading
+- **Dark mode** toggle (remembers your preference)
 - Convert to **HTML** (full Markdown rendering via [marked](https://marked.js.org))
 - Convert to **PDF** (rich rendering via [Puppeteer](https://pptr.dev/) → Chromium, preserves headings, lists, code blocks, bold/italic)
 - Convert to **DOCX** (via [docx](https://docx.js.org/))
