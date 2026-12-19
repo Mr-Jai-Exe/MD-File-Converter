@@ -7,6 +7,7 @@ const previewContent = document.getElementById('previewContent');
 const pdfEmbed = document.getElementById('pdfEmbed');
 const previewLabel = document.getElementById('previewLabel');
 const error = document.getElementById('error');
+const empty = document.getElementById('empty');
 const themeToggle = document.getElementById('themeToggle');
 
 /* ---------- Dark mode ---------- */
@@ -41,6 +42,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideError();
   result.classList.add('hidden');
+  empty.classList.remove('hidden');
   pdfEmbed.classList.add('hidden');
   previewContent.innerHTML = '';
   submitBtn.disabled = true;
@@ -94,9 +96,12 @@ form.addEventListener('submit', async (e) => {
     }
 
     resultMsg.textContent = `Ready: ${filename}`;
+    empty.classList.add('hidden');
     result.classList.remove('hidden');
   } catch (err) {
     showError(err.message || 'Conversion failed');
+    empty.classList.remove('hidden');
+    result.classList.add('hidden');
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Convert';
