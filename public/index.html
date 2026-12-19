@@ -21,45 +21,50 @@
     </div>
   </header>
 
-  <form id="convertForm" enctype="multipart/form-data" novalidate>
-    <div class="field">
-      <label for="file">Markdown file (or paste below)</label>
-      <input type="file" id="file" name="file" accept=".md">
-      <p class="hint">Upload a .md file, or paste Markdown into the box below.</p>
-    </div>
+  <div class="main">
+    <div class="left">
+      <form id="convertForm" enctype="multipart/form-data" novalidate>
+        <div class="field">
+          <label for="file">Markdown file (or paste below)</label>
+          <input type="file" id="file" name="file" accept=".md">
+          <p class="hint">Upload a .md file, or paste Markdown into the box below.</p>
+        </div>
 
-    <div class="field">
-      <label for="text">Or paste Markdown</label>
-      <textarea id="text" name="text" rows="6" placeholder="# Hello
+        <div class="field">
+          <label for="text">Or paste Markdown</label>
+          <textarea id="text" name="text" rows="6" placeholder="# Hello
 
 Paste your Markdown here..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="format">Output format</label>
+          <select id="format" name="format">
+            <option value="html">HTML (.html)</option>
+            <option value="pdf">PDF (.pdf)</option>
+            <option value="docx">DOCX (.docx)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submitBtn">Convert</button>
+      </form>
+      <div id="error" class="error hidden"></div>
     </div>
 
-    <div class="field">
-      <label for="format">Output format</label>
-      <select id="format" name="format">
-        <option value="html">HTML (.html)</option>
-        <option value="pdf">PDF (.pdf)</option>
-        <option value="docx">DOCX (.docx)</option>
-      </select>
-    </div>
-
-    <button type="submit" id="submitBtn">Convert</button>
-  </form>
-
-  <div id="result" class="result hidden">
-    <div id="preview" class="preview">
-      <div class="preview-bar">
-        <span id="previewLabel"></span>
-        <a id="downloadLink" class="btn">Download converted file</a>
+    <div class="right">
+      <div id="result" class="result hidden">
+        <div id="preview" class="preview">
+          <div class="preview-bar">
+            <span id="previewLabel"></span>
+            <a id="downloadLink" class="btn">Download converted file</a>
+          </div>
+          <div id="previewContent"></div>
+          <div id="pdfEmbed" class="hidden"></div>
+        </div>
+        <p id="resultMsg"></p>
       </div>
-      <div id="previewContent"></div>
-      <div id="pdfEmbed" class="hidden"></div>
     </div>
-    <p id="resultMsg"></p>
   </div>
-
-  <div id="error" class="error hidden"></div>
 </div>
 <script src="app.js"></script>
 </body>

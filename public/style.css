@@ -200,3 +200,30 @@ body.dark .toggle-slider:before { transform: translateX(20px); }
   font-size: 14px;
 }
 .error.hidden { display: none; }
+
+/* Two-column layout: form left, preview right */
+.main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.left {
+  flex: 1;
+  min-width: 260px;
+}
+.right {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Mobile: stack columns */
+@media (max-width: 700px) {
+  .main {
+    flex-direction: column;
+  }
+  .left, .right {
+    min-width: 100%;
+  }
+}
